@@ -39,11 +39,13 @@
   home.packages = with pkgs; [
     firefox chromium tor-browser
     obsidian
+    actual-client
     obs-studio kdePackages.kdenlive pavucontrol
     libreoffice hunspellDicts.en_US hunspellDicts.pt-br
     prismlauncher
     drawio zathura qimgv
-    veracrypt sparrow feather bisq2 eigenwallet
+    veracrypt sparrow feather bisq2
+    # eigenwallet - temporariamente desabilitado devido a falha de linkedição com SQLite na versão 5.0.2
     inputs.btc-clients.packages.${pkgs.system}.bisq-desktop
     simplex-chat-desktop
     proton-vpn qbittorrent

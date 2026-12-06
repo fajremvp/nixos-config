@@ -11,6 +11,7 @@
         "Chromium:chromium"
         "Tor Browser:tor-browser"
         "Obsidian:obsidian"
+        "Actual Budget:actual"
         "LibreOffice:libreoffice"
         "IntelliJ:idea"
         "Prism Launcher:prismlauncher"

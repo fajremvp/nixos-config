@@ -58,3 +58,4 @@ acme.json
 traefik-backup.tar.gz
 *.bkp
 
+/result
