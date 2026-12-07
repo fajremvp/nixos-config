@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware.nix # Gerado automaticamente na instalação do NixOS.
+    ./services/freshrss.nix
   ];
 
   # BOOTLOADER (UEFI)
@@ -61,7 +62,7 @@
   hardware.bluetooth.powerOnBoot = false; # Eu ligo manualmente
   services.blueman.enable = true; # Habilita o daemon e as permissões do Blueman
 
-  # --- Docker ---
+# --- Docker ---
   virtualisation.docker.enable = true;
   # Força o systemd a NÃO iniciar o docker ou seu socket automaticamente no boot
   systemd.services.docker.wantedBy = pkgs.lib.mkForce [ ];

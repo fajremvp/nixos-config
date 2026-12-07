@@ -13,6 +13,19 @@
 
     btc-clients.url = "github:emmanuelrosa/btc-clients-nix";
 
+    freshrssAiSummary = {
+      url = "github:fajremvp/xExtension-AiSummary/bb0a383b3ca64403d2679d7d63eab792b34907a6";
+      flake = false;
+    };
+    freshrssDateFormat = {
+      url = "github:aledeg/xExtension-DateFormat/594647768a83516d0c8ba05bc3616dcb5def08ea";
+      flake = false;
+    };
+    freshrssYoutubeDuration = {
+      url = "github:cevvalkoala/xExtension-YouTubeDuration/57b95bbd27bbf98e49af9b235de869ceda705938";
+      flake = false;
+    };
+
     # Adicionar o sops-nix aqui futuramente para os secrets
   };
 

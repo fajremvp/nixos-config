@@ -18,6 +18,57 @@
         "type": "github"
       }
     },
+    "freshrssAiSummary": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1788045030,
+        "narHash": "sha256-b57Jg8g7lPkNH54l4twZSjLrrJI5BgYxol4IxeH1Ylo=",
+        "owner": "fajremvp",
+        "repo": "xExtension-AiSummary",
+        "rev": "bb0a383b3ca64403d2679d7d63eab792b34907a6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "fajremvp",
+        "repo": "xExtension-AiSummary",
+        "rev": "bb0a383b3ca64403d2679d7d63eab792b34907a6",
+        "type": "github"
+      }
+    },
+    "freshrssDateFormat": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1759424572,
+        "narHash": "sha256-6b2DvbU5WXWFe64gP3xR2bJ12g7dloXvGQa2Z/pv+sU=",
+        "owner": "aledeg",
+        "repo": "xExtension-DateFormat",
+        "rev": "594647768a83516d0c8ba05bc3616dcb5def08ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "aledeg",
+        "repo": "xExtension-DateFormat",
+        "rev": "594647768a83516d0c8ba05bc3616dcb5def08ea",
+        "type": "github"
+      }
+    },
+    "freshrssYoutubeDuration": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787215523,
+        "narHash": "sha256-WIZF4tvNTVbyKG9c3KWlOZv6edA2BJ6ksJNxYUokiQY=",
+        "owner": "cevvalkoala",
+        "repo": "xExtension-YouTubeDuration",
+        "rev": "57b95bbd27bbf98e49af9b235de869ceda705938",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cevvalkoala",
+        "repo": "xExtension-YouTubeDuration",
+        "rev": "57b95bbd27bbf98e49af9b235de869ceda705938",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -72,6 +123,9 @@
     "root": {
       "inputs": {
         "btc-clients": "btc-clients",
+        "freshrssAiSummary": "freshrssAiSummary",
+        "freshrssDateFormat": "freshrssDateFormat",
+        "freshrssYoutubeDuration": "freshrssYoutubeDuration",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2"
       }
