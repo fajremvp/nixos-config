@@ -38,7 +38,7 @@
         placeholder_text =
         fail_text = Loser!
         dots_spacing = 0.3
-        position = 0, -175
+        position = 0, -120
         halign = center
         valign = center
     }
@@ -59,19 +59,6 @@
         font_size = 28
         font_family = Minecraftia
         position = 0, -30
-        halign = center
-        valign = center
-    }
-
-    # TEXTO MEME “I use Nix, btw”
-    label {
-        # <span> para isolar a cor apenas na palavra "Nix"
-        text = "I use <span foreground="cyan">Nix</span>, btw"
-
-        font_size = 50
-        font_family = JetBrains Nerd Font
-        color = rgba(200, 200, 200, 1.0)
-        position = 0, -110
         halign = center
         valign = center
     }
