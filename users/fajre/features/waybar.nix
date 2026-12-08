@@ -27,7 +27,6 @@
         "niri/language",
         "bluetooth",
         "custom/protonvpn",
-        "custom/tailscale",
         "network",
         "clock",
         "custom/power"
@@ -117,12 +116,6 @@
         "interval": 5,
         "on-click": "protonvpn-app"
       },
-      "custom/tailscale": {
-        "tooltip": false,
-        "format": "{}",
-        "exec": "tailscale status >/dev/null 2>&1 && echo 'Tailscale ON' || echo 'Tailscale OFF'",
-        "interval": 5
-      },
       "network": {
         "format-wifi": " {essid}",
         "format-ethernet": "󰈀 {ipaddr}",
@@ -162,7 +155,7 @@
     }
 
     /* Módulos ordenados da Esquerda para a Direita */
-    #battery, #cpu, #memory, #temperature, #custom-uptime, #pulseaudio, #custom-wlsunset, #idle_inhibitor, #language, #bluetooth, #custom-protonvpn, #custom-tailscale, #network, #clock, #custom-power {
+    #battery, #cpu, #memory, #temperature, #custom-uptime, #pulseaudio, #custom-wlsunset, #idle_inhibitor, #language, #bluetooth, #custom-protonvpn, #network, #clock, #custom-power {
       padding: 0 10px;
       margin: 4px 4px;
       border-radius: 8px;
