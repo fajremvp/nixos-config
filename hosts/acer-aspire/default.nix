@@ -100,9 +100,6 @@
 
   hardware.enableRedistributableFirmware = true;
 
-  # Habilita o daemon do Tailscale
-  services.tailscale.enable = true;
-
   # Serviços de Segurança do GNOME (Necessário para o Proton VPN salvar senhas)
   services.gnome.gnome-keyring.enable = true;
 
@@ -130,8 +127,6 @@
     firewall = {
       enable = true;
       allowedTCPPorts = [ 22 ];
-      # Confia totalmente na interface Tailscale
-      trustedInterfaces = [ "tailscale0" ];
       # Logs
       logRefusedConnections = true;
     };
