@@ -52,6 +52,7 @@
     awww
     git pre-commit gitleaks nmap
     sops age
+    restic
     vim btop fastfetch tree fzf wl-clipboard
     _7zz unzip zip
     jdk25

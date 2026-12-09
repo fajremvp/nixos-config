@@ -10,9 +10,9 @@ No entanto, me incomondava olhar para o meu próprio desktop e ver configuraçõ
 Eu já utilizava o modelo de dotfiles com [Arch Linux + Chezmoi](https://github.com/fajremvp/dotfiles), o que resolvia o problema no nível do usuário (dotfiles). Mas o sistema base ainda era mutável e sujeito a quebras.
 
 O NixOS eleva essa filosofia ao nível do sistema operacional. Com este repositório, eu consigo:
-* **Reprodutibilidade:** Clonar este repositório em um hardware novo e ter uma réplica do meu ambiente idêntica do meu ambiente em minutos.
-* **Imutabilidade e Rollbacks:** O sistema nunca "apodrece" ou quebra permanentemente. Se uma atualização falhar, eu simplesmente dou boot na geração anterior no GRUB/systemd-boot.
-* **Single Source of Truth (SSOT):** A infraestrutura (rede, serviços, drivers) e o ambiente de usuário (temas, atalhos, pacotes) vivem no mesmo código.
+- **Reprodutibilidade:** Clonar este repositório em um hardware novo e ter uma réplica do meu ambiente idêntica do meu ambiente em minutos.
+- **Imutabilidade e Rollbacks:** O sistema nunca "apodrece" ou quebra permanentemente. Se uma atualização falhar, eu simplesmente dou boot na geração anterior no GRUB/systemd-boot.
+- **Single Source of Truth (SSOT):** A infraestrutura (rede, serviços, drivers) e o ambiente de usuário (temas, atalhos, pacotes) vivem no mesmo código.
 
 ## 🏗️ Estrutura do Repositório
 
@@ -31,6 +31,8 @@ A arquitetura foi desenhada para ser modular, separando responsabilidades do sis
 │       ├── home.nix        # Pacotes do usuário, variáveis de ambiente, atalhos, dotfiles globais e MIME types
 │       └── features/       # Módulos opt-in gerenciados de forma declarativa
 │           └── *.nix       # Módulos específicos isolados (Niri, Kitty, Neovim, MPV, etc)
+├── scripts/
+│   └── backup-acer.sh      # Backup manual com Restic para HD externo com LUKS2
 ├── secrets/                # Gerenciamento de segredos via SOPS (WIP)
 │   ├── .sops.yaml          # Regras de criptografia e chaves PGP/Age
 │   └── secrets.yaml        # Arquivo criptografado com chaves e senhas da infra
@@ -46,8 +48,8 @@ A arquitetura foi desenhada para ser modular, separando responsabilidades do sis
 
 Os procedimentos operacionais padrão (SOPs) para instalação e manutenção do hardware físico estão documentados de forma imperativa e separada:
 
-* [Guia de Instalação Bare-Metal (LUKS + BTRFS)](./docs/runbooks/01-install-bare-metal.md)
-* [Adicionando Disco Secundário de Backup (LUKS2 + Keyfile)](./docs/runbooks/02-add-backup-disk.md)
+- [Guia de Instalação Bare-Metal (LUKS + BTRFS)](./docs/runbooks/01-install-bare-metal.md)
+- [Backup externo manual (LUKS2 + Restic)](./docs/runbooks/02-external-backup-disk.md)
 
 ---
 
