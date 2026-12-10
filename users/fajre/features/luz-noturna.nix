@@ -11,7 +11,7 @@
       #!/usr/bin/env bash
 
       STATE="$HOME/.cache/current_temp"
-      DEFAULT_TEMP=3000
+      DEFAULT_TEMP=5000
       STEP=200
       MIN=2000
       MAX=6500
