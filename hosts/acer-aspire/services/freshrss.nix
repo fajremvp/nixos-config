@@ -12,9 +12,8 @@ in
     virtualHost = "127.0.0.1";
     webserver = "nginx";
 
-    authType = "form";
+    authType = "none";
     defaultUser = "fajre";
-    passwordFile = "/var/lib/freshrss/admin-password";
 
     database.type = "sqlite";
     dataDir = "/var/lib/freshrss";
@@ -74,15 +73,6 @@ in
       "max_execution_time" = 300;
     };
   };
-
-  # Gera uma senha apenas na primeira inicialização
-  systemd.services.freshrss-config.preStart = ''
-    if [ ! -s /var/lib/freshrss/admin-password ]; then
-      umask 077
-      ${pkgs.openssl}/bin/openssl rand -hex 24 \
-        > /var/lib/freshrss/admin-password
-    fi
-  '';
 
   # Atualização duas vezes por hora
   systemd.services.freshrss-updater.startAt =
