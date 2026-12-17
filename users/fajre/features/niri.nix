@@ -202,8 +202,12 @@ window-rule {
 
 window-rule {
     match app-id="^firefox$" at-startup=true
-    match app-id=r#"^md\.obsidian\.Obsidian$"# at-startup=true
+    open-maximized true
+}
 
+window-rule {
+    match app-id=r#"^md\.obsidian\.Obsidian$"#
+    match app-id="^actual$"
     open-maximized true
 }
 
