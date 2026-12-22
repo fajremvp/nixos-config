@@ -32,7 +32,9 @@ A arquitetura foi desenhada para ser modular, separando responsabilidades do sis
 │       └── features/       # Módulos opt-in gerenciados de forma declarativa
 │           └── *.nix       # Módulos específicos isolados (Niri, Kitty, Neovim, MPV, etc)
 ├── scripts/
-│   └── backup-acer.sh      # Backup manual com Restic para HD externo com LUKS2
+│   ├── backup-open.sh      # Desbloqueia e monta o HD de backup
+│   ├── backup-acer.sh      # Executa o backup manual com Restic
+│   └── backup-close.sh     # Desmonta e bloqueia o HD de backup
 ├── secrets/                # Gerenciamento de segredos via SOPS (WIP)
 │   ├── .sops.yaml          # Regras de criptografia e chaves PGP/Age
 │   └── secrets.yaml        # Arquivo criptografado com chaves e senhas da infra
@@ -49,7 +51,7 @@ A arquitetura foi desenhada para ser modular, separando responsabilidades do sis
 Os procedimentos operacionais padrão (SOPs) para instalação e manutenção do hardware físico estão documentados de forma imperativa e separada:
 
 - [Guia de Instalação Bare-Metal (LUKS + BTRFS)](./docs/runbooks/01-install-bare-metal.md)
-- [Backup externo manual (LUKS2 + Restic)](./docs/runbooks/02-external-backup-disk.md)
+- [Backup manual (LUKS2 + Restic)](./docs/runbooks/02-backup-disk.md)
 
 ---
 

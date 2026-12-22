@@ -25,7 +25,7 @@ fail() { printf 'ERRO: %s\n' "$*" >&2; exit 1; }
 (( EUID != 0 )) || fail 'Execute como usuário normal, sem sudo.'
 command -v restic >/dev/null || fail 'Restic não encontrado no PATH.'
 command -v findmnt >/dev/null || fail 'findmnt não encontrado no PATH.'
-mountpoint -q "$MOUNT_POINT" || fail "$MOUNT_POINT não está montado."
+mountpoint -q "$MOUNT_POINT" || fail "$MOUNT_POINT não está montado. Execute backup-open primeiro."
 
 mounted_uuid="$(findmnt -rn -o UUID --mountpoint "$MOUNT_POINT")" \
   || fail 'Não foi possível identificar o UUID do HD.'
@@ -50,4 +50,4 @@ restic --insecure-no-password -r "$REPOSITORY" \
 printf '\nSnapshots disponíveis:\n'
 restic --insecure-no-password -r "$REPOSITORY" snapshots
 sync
-printf '\nBackup concluído. Após verificar, desmonte a unidade antes de desconectá-la.\n'
+printf '\nBackup concluído. Após verificar, execute backup-close para desmontar e bloquear o HD.\n'

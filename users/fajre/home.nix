@@ -52,7 +52,7 @@
     awww
     git pre-commit gitleaks nmap
     sops age
-    restic
+    restic cryptsetup
     vim btop fastfetch tree fzf wl-clipboard
     _7zz unzip zip
     jdk25
@@ -60,6 +60,22 @@
     jetbrains.idea xwayland-satellite
     nodejs
   ];
+
+  # --- Backup manual (LUKS2 + Restic) ---
+  home.file = {
+    ".local/bin/backup-open" = {
+      source = ../../scripts/backup-open.sh;
+      executable = true;
+    };
+    ".local/bin/backup-acer" = {
+      source = ../../scripts/backup-acer.sh;
+      executable = true;
+    };
+    ".local/bin/backup-close" = {
+      source = ../../scripts/backup-close.sh;
+      executable = true;
+    };
+  };
 
   # Permite que o Home Manager instale e gerencie a si mesmo
   programs.home-manager.enable = true;

@@ -1,8 +1,8 @@
-# Backup externo manual (LUKS2 + Restic)
+# Backup manual (LUKS2 + Restic)
 
-Este runbook documenta o backup manual do Acer Aspire 3 (NixOS) em um HD Western Digital de 1 TB, criptografado com LUKS2 e formatado em ext4. O disco era interno, mas passará a ser utilizado por USB.
+Este runbook documenta o backup manual do Acer Aspire 3 (NixOS) em um HD Western Digital de 1 TB, criptografado com LUKS2 e formatado em ext4. O disco voltou a ser instalado internamente via SATA, mas permanece bloqueado por padrão.
 
-A proposta é simples: conectar, desbloquear, montar, executar o backup, validar quando necessário, desmontar e desconectar. Não há timers, monitoramentos ou serviços permanentes.
+A proposta é simples: desbloquear, montar, executar o backup, validar quando necessário, desmontar e bloquear. Não há timers, monitoramentos ou serviços permanentes.
 
 ## Dispositivo e repositório
 
@@ -16,50 +16,34 @@ A proposta é simples: conectar, desbloquear, montar, executar o backup, validar
 | UUID do ext4 | `f2826443-524c-44a0-bdc7-415f538cb477` |
 | Ponto de montagem | `/mnt/backup-hd` |
 | Repositório Restic | `/mnt/backup-hd/restic-acer-aspire` |
-| Script de backup | `~/.local/bin/backup-acer` |
+| Comandos | `backup-open`, `backup-acer`, `backup-close` |
 
-Não presumir que a partição continuará sendo `/dev/sda1` após a migração para USB: a identificação do disco pelo kernel pode mudar. Utilizar sempre o UUID.
+Não presumir que a partição continuará sendo `/dev/sdb1`: a identificação do disco pelo kernel pode mudar. Utilizar sempre o UUID.
 
-O HD já está particionado, criptografado e contém dados. **Não executar `luksFormat`, `mkfs`, `parted mklabel` ou qualquer comando de formatação.** O procedimento de reutilização por USB não exige apagar o conteúdo existente.
+O HD já está particionado, criptografado e contém dados. **Não executar `luksFormat`, `mkfs`, `parted mklabel` ou qualquer comando de formatação.** A reinstalação física do HD não exige apagar o conteúdo existente.
 
 ### Configuração do NixOS
 
 A configuração anterior, em `hosts/acer-aspire/default.nix`, incluía `boot.initrd.secrets`, `boot.initrd.luks.devices."cryptbackup"` e `fileSystems."/mnt/backup-hd"`. Esses blocos foram removidos e a inicialização sem o disco desbloqueado foi confirmada em 09/12/2026. O LUKS da raiz do sistema (`cryptroot`) é independente e deve continuar configurado normalmente.
 
-O Restic deve estar disponível no `PATH`, instalado pelo `home.packages` do Home Manager ou de outra forma. O script local é manual; é recomendável manter uma cópia versionada em `scripts/backup-acer.sh` e reinstalá-lo após uma reinstalação do NixOS:
+Os três scripts estão versionados em `scripts/` e são disponibilizados declarativamente pelo Home Manager em `~/.local/bin/`.
+
+Nenhum comando é executado no boot. O desbloqueio continua exigindo a senha LUKS; o sudo é solicitado apenas quando necessário. Execute os três comandos como usuário normal, em sequência, sem rodá-los em paralelo.
+
+## 1. Desbloquear e montar
 
 ```bash
-install -Dm700 scripts/backup-acer.sh ~/.local/bin/backup-acer
+backup-open
 ```
 
-## 1. Conectar, desbloquear e montar
+O comando identifica o HD pelo UUID LUKS, solicita a senha, verifica o volume ext4 e monta em `/mnt/backup-hd`. Caso já esteja montado corretamente, não repete a operação.
 
-Conectar o HD por USB (ou mantê-lo internamente durante os testes) e verificar se o dispositivo correto foi reconhecido:
-
-```bash
-lsblk -o NAME,MODEL,SIZE,TYPE,FSTYPE,MOUNTPOINTS
-ls -l /dev/disk/by-uuid/9d10064c-7b00-42e7-bda5-92688cf5793a
-```
-
-Desbloquear **interativamente**, digitando a senha do LUKS quando solicitada:
+Para verificar:
 
 ```bash
-sudo cryptsetup open \
-  /dev/disk/by-uuid/9d10064c-7b00-42e7-bda5-92688cf5793a \
-  cryptbackup
-```
-
-Montar e verificar o volume:
-
-```bash
-sudo mkdir -p /mnt/backup-hd
-sudo mount -t ext4 /dev/mapper/cryptbackup /mnt/backup-hd
-
+lsblk -f
 findmnt -M /mnt/backup-hd
-findmnt -rn -o UUID --mountpoint /mnt/backup-hd
 ```
-
-O UUID exibido pelo último comando deve ser **`f2826443-524c-44a0-bdc7-415f538cb477`**. Não execute o backup se o disco montado não for o esperado. O script `backup-acer` também faz essa verificação.
 
 ## 2. Executar o backup
 
@@ -110,23 +94,19 @@ Uma saída vazia do `diff` significa que ele não detectou diferenças nos arqui
 
 **Primeira validação (09/12/2026):** snapshot `ccde7f58` criado com 97.837 arquivos de nove pastas (30,123 GiB lógicos; 26,968 GiB gravados no repositório). `restic check --read-data` verificou 1.625 pacotes sem erros.
 
-## 4. Desmontar, bloquear e desconectar
+## 4. Desmontar e bloquear
 
-Após terminar todos os comandos que utilizem o HD, sair de quaisquer diretórios dentro de `/mnt/backup-hd` e executar:
-
-```bash
-sync
-sudo umount /mnt/backup-hd
-sudo cryptsetup close cryptbackup
-```
-
-Confirmar que o volume foi fechado:
+Após terminar todos os comandos que utilizem o HD, saia de quaisquer diretórios dentro de `/mnt/backup-hd`:
 
 ```bash
-lsblk -o NAME,MODEL,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+cd ~
+backup-close
+lsblk -f
 ```
 
-Apenas depois desconectar o cabo USB. Se `umount` acusar dispositivo ocupado, localizar o processo responsável e encerrar o uso normalmente; não desconectar à força.
+O comando sincroniza os dados, desmonta a unidade e fecha o mapeamento LUKS. Se a unidade estiver ocupada, não força a desmontagem nem fecha o volume. Encerre os programas que o utilizam e tente novamente.
+
+O HD permanece conectado fisicamente. Em caso de uso via USB, desconecte-o somente depois de fechar o volume.
 
 ## 5. Recuperação em outra instalação
 
@@ -150,12 +130,10 @@ O conteúdo restaurado pode reproduzir a árvore de caminhos originais sob o des
 
 ## 6. Cuidados e limitações
 
-- **Senha e cabeçalho LUKS:** manter a senha recuperável e uma cópia protegida do cabeçalho LUKS fora do próprio HD. Se necessário, o cabeçalho pode ser exportado com `cryptsetup luksHeaderBackup`, após confirmar o dispositivo correto. O backup do cabeçalho deve ser tratado como informação sensível.
-- **Keyfile legado:** o antigo `/etc/secrets/cryptbackup.key` não é mais necessário para desbloqueio durante o boot. Remover esse arquivo ou revogar seu keyslot é uma decisão posterior, somente após confirmar acesso por senha e ter uma forma independente de recuperação. Não executar alterações destrutivas nos keyslots sem um backup verificado.
 - **Cópia fora do local:** este HD externo, sozinho, não protege contra a perda conjunta do notebook e da unidade. Preservar uma segunda cópia independente dos dados insubstituíveis, em outro local físico, quando possível.
 - **Checkpoints históricos:** o disco também contém [checkpoints](https://github.com/fajremvp/homelab/blob/main/scripts/dr-checkpoint.sh) antigos do homelab. Eles não são apagados nem gerenciados pelo script Restic. Não excluí-los antes de decidir quais registros históricos precisam ser mantidos em outra unidade.
 - **Retenção:** o script atual não executa `restic forget` nem `restic prune`. A retenção de snapshots pode ser definida depois, de acordo com o espaço e a frequência dos backups; não há necessidade de introduzi-la antes de observar o uso real.
 
 ## Histórico
 
-O procedimento anterior de instalação como disco SATA interno, com desbloqueio via keyfile no initrd e montagem declarativa pelo NixOS, está preservado no histórico Git deste repositório. Este runbook descreve somente o uso atual como unidade de backup manual, sem dependência do boot.
+O procedimento anterior de instalação como disco SATA interno, com desbloqueio via keyfile no initrd e montagem declarativa pelo NixOS, está preservado no histórico Git deste repositório. Em 09/12/2026 o HD passou a ser usado manualmente por USB. Em 22/12/2026 voltou ao SATA interno, mantendo o desbloqueio e a montagem manuais, sem dependência do boot.
