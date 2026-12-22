@@ -22,6 +22,7 @@
   xdg.userDirs = {
     enable = true;
     createDirectories = true;
+    setSessionVariables = true;
 
     download = "${config.home.homeDirectory}/Downloads";
     documents = "${config.home.homeDirectory}/Documents";
@@ -46,7 +47,7 @@
     drawio zathura qimgv
     veracrypt sparrow feather bisq2
     # eigenwallet - temporariamente desabilitado devido a falha de linkedição com SQLite na versão 5.0.2
-    inputs.btc-clients.packages.${pkgs.system}.bisq-desktop
+    inputs.btc-clients.packages.${pkgs.stdenv.hostPlatform.system}.bisq-desktop
     simplex-chat-desktop
     proton-vpn qbittorrent
     awww
@@ -145,6 +146,7 @@
 
   # --- Configuração do Cursor ---
   home.pointerCursor = {
+    enable = true;
     name = "Adwaita";
     package = pkgs.adwaita-icon-theme;
     size = 24;
