@@ -4,13 +4,14 @@ Este repositório contém a configuração declarativa completa dos meus sistema
 
 ## 🧠 Filosofia: Por que NixOS?
 
-Como tenho interesse em Infraestrutura e DevOps, eu convivo diariamente com ferramentas como Terraform e Ansible para garantir que servidores e nuvens sejam criados de forma previsível, imutável e versionada.
+Durante o desenvolvimento do meu [homelab](https://github.com/fajremvp/homelab), aprendi na prática os princípios de Infraestrutura como Código (IaC) e passei a valorizar ambientes declarativos, reproduzíveis e versionados. Essa experiência influenciou diretamente a forma como gerencio meu próprio sistema operacional.
 
-No entanto, me incomondava olhar para o meu próprio desktop e ver configurações espalhadas, dependências fantasmas e o temido *ClickOps*.
-Eu já utilizava o modelo de dotfiles com [Arch Linux + Chezmoi](https://github.com/fajremvp/dotfiles), o que resolvia o problema no nível do usuário (dotfiles). Mas o sistema base ainda era mutável e sujeito a quebras.
+Comecei a questionar por que meu próprio desktop ainda dependia de configurações espalhadas, dependências implícitas e intervenções manuais. Eu já utilizava o modelo de dotfiles com [Arch Linux + Chezmoi](https://github.com/fajremvp/dotfiles), o que resolvia parte do problema no nível do usuário, mas o sistema base ainda era mutável.
+
+O NixOS eleva essa filosofia ao nível do sistema operacional.
 
 O NixOS eleva essa filosofia ao nível do sistema operacional. Com este repositório, eu consigo:
-- **Reprodutibilidade:** Clonar este repositório em um hardware novo e ter uma réplica do meu ambiente idêntica do meu ambiente em minutos.
+- **Reprodutibilidade:** Recriar meu ambiente em outra máquina a partir deste repositório, de forma previsível e consistente.
 - **Imutabilidade e Rollbacks:** O sistema nunca "apodrece" ou quebra permanentemente. Se uma atualização falhar, eu simplesmente dou boot na geração anterior no GRUB/systemd-boot.
 - **Single Source of Truth (SSOT):** A infraestrutura (rede, serviços, drivers) e o ambiente de usuário (temas, atalhos, pacotes) vivem no mesmo código.
 
