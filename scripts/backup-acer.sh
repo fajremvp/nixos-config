@@ -18,6 +18,10 @@ SOURCES=(
   "$HOME/Videos"
   "$HOME/M55"
   "$HOME/Mirror"
+  "$HOME/.config"
+  "$HOME/.local"
+  "$HOME/.bash_history"
+  "$HOME/.codex"
 )
 
 fail() { printf 'ERRO: %s\n' "$*" >&2; exit 1; }
@@ -32,8 +36,8 @@ mounted_uuid="$(findmnt -rn -o UUID --mountpoint "$MOUNT_POINT")" \
 [[ "$mounted_uuid" == "$EXPECTED_UUID" ]] || \
   fail "Unidade inesperada em $MOUNT_POINT (UUID: $mounted_uuid)."
 
-for directory in "${SOURCES[@]}"; do
-  [[ -d "$directory" ]] || fail "Pasta de origem não encontrada: $directory"
+for source in "${SOURCES[@]}"; do
+  [[ -d "$source" || -f "$source" ]] || fail "Origem não encontrada ou inválida: $source"
 done
 
 if [[ ! -f "$REPOSITORY/config" ]]; then
@@ -43,7 +47,7 @@ if [[ ! -f "$REPOSITORY/config" ]]; then
   restic --insecure-no-password -r "$REPOSITORY" init
 fi
 
-printf '\nIniciando backup das %s pastas...\n' "${#SOURCES[@]}"
+printf '\nIniciando backup das %s origens...\n' "${#SOURCES[@]}"
 restic --insecure-no-password -r "$REPOSITORY" \
   backup --tag acer-aspire-manual "${SOURCES[@]}"
 

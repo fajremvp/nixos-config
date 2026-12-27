@@ -51,11 +51,11 @@ findmnt -M /mnt/backup-hd
 backup-acer
 ```
 
-O script executa o Restic como usuário normal, exige as pastas presentes e a unidade correta montada, salva snapshots com a tag `acer-aspire-manual`, reutiliza os dados já existentes e não exclui snapshots anteriores. Não é necessário rodar com `sudo`.
+O script executa o Restic como usuário normal, exige que todas as origens (arquivos ou diretórios) estejam presentes e a unidade correta montada, salva snapshots com a tag `acer-aspire-manual`, reutiliza os dados já existentes e não exclui snapshots anteriores. Não é necessário rodar com `sudo`.
 
 O repositório foi inicializado com `--insecure-no-password`. Como não há senha própria do Restic, **a proteção contra acesso não autorizado depende do LUKS2 enquanto o disco estiver bloqueado**. Qualquer pessoa com acesso aos arquivos do repositório enquanto o volume estiver aberto poderá lê-lo com a opção sem senha. Por isso, desmontar e bloquear a unidade após o uso é importante.
 
-**Observação sobre links simbólicos:** o Restic registra links simbólicos, mas não faz backup automático do conteúdo do destino fora das pastas selecionadas. Arquivos importantes que precisam ser preservados devem existir efetivamente dentro das pastas incluídas ou ser exportados para elas.
+**Observação sobre links simbólicos:** o Restic registra links simbólicos, mas não faz backup automático do conteúdo do destino fora das origens selecionadas. Arquivos importantes que precisam ser preservados devem existir efetivamente dentro das pastas incluídas ou ser exportados para elas.
 
 **Aplicações com bancos de dados ativos:** arquivos SQLite ou outros bancos em uso podem exigir exportação ou snapshot consistente antes da execução. Confirmar a existência de cópias recuperáveis dos dados importantes de aplicações, além dos arquivos pessoais.
 
@@ -130,7 +130,7 @@ O conteúdo restaurado pode reproduzir a árvore de caminhos originais sob o des
 
 ## 6. Cuidados e limitações
 
-- **Cópia fora do local:** este HD externo, sozinho, não protege contra a perda conjunta do notebook e da unidade. Preservar uma segunda cópia independente dos dados insubstituíveis, em outro local físico, quando possível.
+- **Cópia fora do local:** este HD interno, sozinho, não protege contra a perda conjunta do notebook e da unidade. Preservar uma segunda cópia independente dos dados insubstituíveis, em outro local físico, quando possível.
 - **Checkpoints históricos:** o disco também contém [checkpoints](https://github.com/fajremvp/homelab/blob/main/scripts/dr-checkpoint.sh) antigos do homelab. Eles não são apagados nem gerenciados pelo script Restic. Não excluí-los antes de decidir quais registros históricos precisam ser mantidos em outra unidade.
 - **Retenção:** o script atual não executa `restic forget` nem `restic prune`. A retenção de snapshots pode ser definida depois, de acordo com o espaço e a frequência dos backups; não há necessidade de introduzi-la antes de observar o uso real.
 
