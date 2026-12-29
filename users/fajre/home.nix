@@ -60,6 +60,7 @@
     (maven.override { jdk_headless = jdk25; })
     jetbrains.idea xwayland-satellite
     nodejs
+    codex
   ];
 
   # --- Backup manual (LUKS2 + Restic) ---
