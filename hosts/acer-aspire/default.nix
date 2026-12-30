@@ -107,11 +107,6 @@
   services.gnome.gcr-ssh-agent.enable = false;
   programs.ssh.startAgent = true;
 
-  services.openssh = {
-    enable = true;
-    settings.PasswordAuthentication = false; # Foco em segurança (apenas chaves)
-  };
-
   # Garante que as regras de hardware para o brilho sejam instaladas
   environment.systemPackages = [ pkgs.brightnessctl ];
 
@@ -126,7 +121,6 @@
     nftables.enable = true;
     firewall = {
       enable = true;
-      allowedTCPPorts = [ 22 ];
       # Logs
       logRefusedConnections = true;
     };
