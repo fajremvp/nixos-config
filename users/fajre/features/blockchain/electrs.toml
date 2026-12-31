@@ -1,0 +1,8 @@
+network = "bitcoin"
+daemon_dir = "/mnt/blockchain/bitcoin"
+db_dir = "/mnt/blockchain/electrs-v012"
+cookie_file = "/mnt/blockchain/bitcoin/.cookie"
+daemon_rpc_addr = "127.0.0.1:8332"
+electrum_rpc_addr = "127.0.0.1:50001"
+monitoring_addr = "127.0.0.1:4224"
+log_filters = "INFO"

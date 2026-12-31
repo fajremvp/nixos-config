@@ -1,6 +1,6 @@
 # Backup manual (LUKS2 + Restic)
 
-Este runbook documenta o backup manual do Acer Aspire 3 (NixOS) em um HD Western Digital de 1 TB, criptografado com LUKS2 e formatado em ext4. O disco voltou a ser instalado internamente via SATA, mas permanece bloqueado por padrão.
+Este runbook documenta o backup manual do Acer Aspire 3 (NixOS) em um HD Western Digital de 1 TB, criptografado com LUKS2 e formatado em ext4. O disco voltou a ser instalado internamente via SATA, mas permanece bloqueado por padrão. Desde 30/12/2026, o SSD das blockchains ocupa essa porta quando utilizado (ver [runbook 03](./03-blockchain-nodes.md)); o HD continua reservado para backup.
 
 A proposta é simples: desbloquear, montar, executar o backup, validar quando necessário, desmontar e bloquear. Não há timers, monitoramentos ou serviços permanentes.
 

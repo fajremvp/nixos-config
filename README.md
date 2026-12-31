@@ -35,7 +35,8 @@ A arquitetura foi desenhada para ser modular, separando responsabilidades do sis
 ├── scripts/
 │   ├── backup-open.sh      # Desbloqueia e monta o HD de backup
 │   ├── backup-acer.sh      # Executa o backup manual com Restic
-│   └── backup-close.sh     # Desmonta e bloqueia o HD de backup
+│   ├── backup-close.sh     # Desmonta e bloqueia o HD de backup
+│   └── blockchain.sh       # Monta o SSD e executa os nós sob demanda
 ├── secrets/                # Gerenciamento de segredos via SOPS (WIP)
 │   ├── .sops.yaml          # Regras de criptografia e chaves PGP/Age
 │   └── secrets.yaml        # Arquivo criptografado com chaves e senhas da infra
@@ -53,6 +54,7 @@ Os procedimentos operacionais padrão (SOPs) para instalação e manutenção do
 
 - [Guia de Instalação Bare-Metal (LUKS + BTRFS)](./docs/runbooks/01-install-bare-metal.md)
 - [Backup manual (LUKS2 + Restic)](./docs/runbooks/02-backup-disk.md)
+- [Nós de Bitcoin e Monero sob demanda](./docs/runbooks/03-blockchain-nodes.md)
 
 ---
 

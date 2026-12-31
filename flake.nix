@@ -5,6 +5,9 @@
     # Nixpkgs (Versão Unstable para ter sempre os pacotes mais recentes)
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    # Versões dos nós independentes do Nixpkgs do desktop
+    blockchain-nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     # Home Manager (Sincronizado com a branch do nixpkgs)
     home-manager = {
       url = "github:nix-community/home-manager";

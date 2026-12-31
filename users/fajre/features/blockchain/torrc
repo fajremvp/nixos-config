@@ -1,0 +1,4 @@
+ClientOnly 1
+SocksPort 127.0.0.1:9050
+DataDirectory /home/fajre/.local/share/blockchain-tor
+Log notice stdout

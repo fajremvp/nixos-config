@@ -13,6 +13,7 @@
     ./features/luz-noturna.nix
     ./features/hyprrun.nix
     ./features/waybar.nix
+    ./features/blockchain.nix
   ];
 
   home.username = "fajre";
