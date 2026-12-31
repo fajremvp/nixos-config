@@ -23,13 +23,15 @@
       # Essenciais para o Clipboard funcionar no Wayland
       wl-clipboard
 
-      # Essenciais para o Mason conseguir baixar e rodar alguns LSPs
+      # Suporte a Lua no Neovim
+      lua-language-server
+      stylua
+
+      # Ferramentas disponíveis no PATH do Neovim
       unzip
       wget
       nodejs_22
       cargo
-
-      # Necessário para o script de inicialização do jdtls via Mason
       python3
     ];
   };
