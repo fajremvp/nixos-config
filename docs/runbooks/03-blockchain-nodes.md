@@ -174,6 +174,7 @@ Se a unidade estiver ocupada, identificar e encerrar os programas que a utilizam
 - As RPCs e interfaces do Electrs são exclusivamente locais, sem regras adicionais no firewall ou serviços publicados. Isso não impede o compartilhamento de dados com os peers de saída durante a operação normal do protocolo.
 - O SSD não substitui os backups das carteiras. Preservar as chaves e os dados de recuperação de forma independente e segura.
 - Em uma nova instalação, preservar o UUID e reaproveitar os dados com versões compatíveis. Caso o UID ou o usuário mude, revisar as permissões e o caminho do estado do Tor antes de iniciar os nós.
+- O script ajusta o limite de descritores de arquivos do Electrs para 8192, evitando falhas de consulta ao RocksDB causadas pelo limite padrão do sistema.
 
 ## Histórico
 

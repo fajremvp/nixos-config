@@ -94,6 +94,8 @@ case "${1:-}" in
     electrs)
         check_rw
 
+        ulimit -Sn 8192
+
         mkdir -p "$MNT/electrs-v012"
 
         exec electrs --skip-default-conf-files --conf "$CFG/electrs.toml"
